@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-RAFT Drawing Board</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Distributed Systems Lab</p>
+        <h1>Mini-RAFT Drawing Board</h1>
+        <p class="subtitle">
+          Draw in the browser. The gateway forwards strokes to the cluster leader,
+          and committed strokes are broadcast back to every client.
+        </p>
+      </section>
+
+      <section class="toolbar">
+        <label>
+          Color
+          <input id="colorPicker" type="color" value="#173b70" />
+        </label>
+        <label>
+          Width
+          <input id="widthPicker" type="range" min="1" max="12" value="4" />
+        </label>
+        <button id="clearCanvas" type="button">Clear Local Canvas</button>
+      </section>
+
+      <section class="status-grid">
+        <div class="status-card">
+          <span class="label">Connection</span>
+          <strong id="connectionStatus">Connecting...</strong>
+        </div>
+        <div class="status-card">
+          <span class="label">Leader</span>
+          <strong id="leaderStatus">Unknown</strong>
+        </div>
+        <div class="status-card">
+          <span class="label">Committed Strokes</span>
+          <strong id="strokeCount">0</strong>
+        </div>
+      </section>
+
+      <section class="canvas-shell">
+        <canvas id="board" width="1200" height="700"></canvas>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,141 @@
+:root {
+  --bg: #f3efe6;
+  --panel: rgba(255, 251, 244, 0.88);
+  --panel-border: rgba(71, 53, 31, 0.12);
+  --text: #2d2418;
+  --muted: #695845;
+  --accent: #9d4b28;
+  --accent-2: #173b70;
+  --shadow: 0 24px 60px rgba(77, 47, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(240, 154, 90, 0.3), transparent 30%),
+    radial-gradient(circle at top right, rgba(23, 59, 112, 0.18), transparent 25%),
+    linear-gradient(135deg, #f7f1e7, #ebdfcb);
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 40px;
+}
+
+.hero {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 4.5rem);
+  line-height: 0.95;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.toolbar,
+.status-grid,
+.canvas-shell {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+}
+
+.toolbar label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.toolbar button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: white;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+  padding: 18px;
+}
+
+.status-card {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.canvas-shell {
+  padding: 18px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    linear-gradient(rgba(31, 25, 17, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 25, 17, 0.05) 1px, transparent 1px),
+    #fffefb;
+  background-size: 28px 28px;
+  border-radius: 16px;
+  touch-action: none;
+}
+
+@media (max-width: 700px) {
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+}
+

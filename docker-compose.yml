@@ -1,0 +1,121 @@
+version: '3.8'
+
+services:
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npx nodemon server.js"
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - mini-raft-net
+
+  gateway:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npx nodemon server.js"
+    volumes:
+      - ./gateway:/app
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      REPLICA_URLS: http://replica1:5001,http://replica2:5002,http://replica3:5003
+    depends_on:
+      replica1:
+        condition: service_healthy
+      replica2:
+        condition: service_healthy
+      replica3:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4000/health >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mini-raft-net
+
+  replica1:
+    image: node:20-alpine
+    working_dir: /workspace/replicas/replica1
+    command: sh -c "npm install && node server.js"
+    environment:
+      NODE_ID: replica1
+      PORT: 5001
+      PEERS: http://replica2:5002,http://replica3:5003
+    volumes:
+      - ./replicas:/workspace/replicas
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5001/health >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mini-raft-net
+
+  replica2:
+    image: node:20-alpine
+    working_dir: /workspace/replicas/replica2
+    command: sh -c "npm install && node server.js"
+    environment:
+      NODE_ID: replica2
+      PORT: 5002
+      PEERS: http://replica1:5001,http://replica3:5003
+    volumes:
+      - ./replicas:/workspace/replicas
+    ports:
+      - "5002:5002"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5002/health >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mini-raft-net
+
+  replica3:
+    image: node:20-alpine
+    working_dir: /workspace/replicas/replica3
+    command: sh -c "npm install && node server.js"
+    environment:
+      NODE_ID: replica3
+      PORT: 5003
+      PEERS: http://replica1:5001,http://replica2:5002
+    volumes:
+      - ./replicas:/workspace/replicas
+    ports:
+      - "5003:5003"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5003/health >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mini-raft-net
+
+networks:
+  mini-raft-net:
+    driver: bridge
